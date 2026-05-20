@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychology Research DB Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>🔬 Psychology Research DB</h1>
+    <p class="subtitle">Simple in-memory data manager. All changes are temporary until exported.</p>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="researchers">Researchers</button>
+        <button class="tab" data-tab="ethics">Ethics Approval</button>
+        <button class="tab" data-tab="studies">Studies</button>
+        <button class="tab" data-tab="participants">Participants</button>
+        <button class="tab" data-tab="assignments">Assignments</button>
+        <button class="tab" data-tab="credits">Credit Hours</button>
+        <button class="tab" data-tab="export">Export JSON</button>
+    </div>
+
+    <div id="panel-researchers" class="panel active">
+        <div class="actions">
+            <button class="btn-add" onclick="showForm('researchers')">+ Add Researcher</button>
+        </div>
+        <div id="form-researchers" class="edit-form hidden"></div>
+        <div id="table-researchers"></div>
+    </div>
+
+    <div id="panel-ethics" class="panel">
+        <div class="actions">
+            <button class="btn-add" onclick="showForm('ethics')">+ Add Ethics Approval</button>
+        </div>
+        <div id="form-ethics" class="edit-form hidden"></div>
+        <div id="table-ethics"></div>
+    </div>
+
+    <div id="panel-studies" class="panel">
+        <div class="actions">
+            <button class="btn-add" onclick="showForm('studies')">+ Add Study</button>
+        </div>
+        <div id="form-studies" class="edit-form hidden"></div>
+        <div id="table-studies"></div>
+    </div>
+
+    <div id="panel-participants" class="panel">
+        <div class="actions">
+            <button class="btn-add" onclick="showForm('participants')">+ Add Participant</button>
+        </div>
+        <div id="form-participants" class="edit-form hidden"></div>
+        <div id="table-participants"></div>
+    </div>
+
+    <div id="panel-assignments" class="panel">
+        <div class="actions">
+            <button class="btn-add" onclick="showForm('assignments')">+ Add Assignment</button>
+        </div>
+        <div id="form-assignments" class="edit-form hidden"></div>
+        <div id="table-assignments"></div>
+    </div>
+
+    <div id="panel-credits" class="panel">
+        <div class="actions">
+            <button class="btn-add" onclick="showForm('credits')">+ Add Credit Entry</button>
+        </div>
+        <div id="form-credits" class="edit-form hidden"></div>
+        <div id="table-credits"></div>
+    </div>
+
+    <div id="panel-export" class="panel">
+        <div class="actions">
+            <button class="btn-json" onclick="copyToClipboard()">📋 Copy to Clipboard</button>
+            <button class="btn-save" onclick="downloadJSON()">💾 Download JSON</button>
+        </div>
+        <div class="json-output" id="json-output"></div>
+    </div>
+
+    <div class="toast" id="toast">Action completed successfully!</div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
